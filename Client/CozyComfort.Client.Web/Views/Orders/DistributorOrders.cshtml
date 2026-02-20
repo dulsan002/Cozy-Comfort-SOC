@@ -1,0 +1,75 @@
+@model List<DistributorOrderDto>
+@{
+    ViewData["Title"] = "Distributor Orders";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2><i class="bi bi-truck me-2"></i>Distributor Orders</h2>
+        <p class="text-muted mb-0">Orders placed by sellers to distributors</p>
+    </div>
+    @if (Context.Session.GetString("UserRole") == "Distributor")
+    {
+        <a asp-action="PlaceDistributorOrder" class="btn btn-success">
+            <i class="bi bi-cart-plus me-1"></i>Order from Manufacturer
+        </a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>No distributor orders yet.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover shadow-sm">
+            <thead class="table-success">
+                <tr>
+                    <th>Order #</th>
+                    <th>Seller</th>
+                    <th>Distributor</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    @if (Context.Session.GetString("UserRole") == "Distributor")
+                    {
+                        <th>Actions</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td><code>@order.OrderNumber</code></td>
+                        <td>@order.SellerName</td>
+                        <td>@order.DistributorName</td>
+                        <td>@order.Items.Count</td>
+                        <td class="fw-bold">$@order.TotalAmount.ToString("F2")</td>
+                        <td><span class="badge bg-success">@order.Status</span></td>
+                        <td>@order.OrderDate.ToString("yyyy-MM-dd")</td>
+                        @if (Context.Session.GetString("UserRole") == "Distributor")
+                        {
+                            <td>
+                                <form method="post" asp-action="UpdateDistributorOrderStatus" class="d-flex gap-1">
+                                    <input type="hidden" name="orderId" value="@order.OrderId" />
+                                    <select name="status" class="form-select form-select-sm" style="width:130px">
+                                        <option value="Pending">Pending</option>
+                                        <option value="Confirmed">Confirmed</option>
+                                        <option value="Shipped">Shipped</option>
+                                        <option value="Delivered">Delivered</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-check-lg"></i></button>
+                                </form>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

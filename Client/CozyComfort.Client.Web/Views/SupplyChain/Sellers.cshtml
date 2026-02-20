@@ -1,0 +1,64 @@
+@model List<SellerDto>
+@{
+    ViewData["Title"] = "Sellers";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2><i class="bi bi-shop me-2"></i>Retail Sellers</h2>
+        <p class="text-muted mb-0">Retail partners selling Cozy Comfort blankets</p>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-info fs-6">@Model.Count Sellers</span>
+        @if (Context.Session.GetString("UserRole") == "Seller")
+        {
+            <a asp-action="CreateSeller" class="btn btn-info text-white btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Seller</a>
+        }
+    </div>
+</div>
+
+<div class="row g-4">
+    @foreach (var s in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-@(s.StoreType == "Online" ? "globe" : "shop") text-info me-2"></i>@s.Name
+                    </h5>
+                    <div class="mb-3">
+                        <span class="badge @(s.StoreType == "Online" ? "bg-info" : "bg-secondary")">@s.StoreType</span>
+                        @if (s.IsActive)
+                        {
+                            <span class="badge bg-outline-success border border-success text-success ms-1">Active</span>
+                        }
+                    </div>
+                    <ul class="list-unstyled text-muted small">
+                        <li><i class="bi bi-person me-2"></i>@s.ContactPerson</li>
+                        <li><i class="bi bi-envelope me-2"></i>@s.Email</li>
+                        <li><i class="bi bi-telephone me-2"></i>@s.Phone</li>
+                        <li><i class="bi bi-geo-alt me-2"></i>@s.Address</li>
+                        <li><i class="bi bi-truck me-2"></i>@s.DistributorName</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <div class="d-flex gap-1">
+                        <a asp-action="SellerDetail" asp-route-id="@s.SellerId"
+                           class="btn btn-outline-info btn-sm flex-grow-1">
+                            <i class="bi bi-eye me-1"></i>View Details
+                        </a>
+                        @if (Context.Session.GetString("UserRole") == "Seller")
+                        {
+                            <a asp-action="EditSeller" asp-route-id="@s.SellerId" class="btn btn-outline-warning btn-sm">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form method="post" asp-action="DeleteSeller" asp-route-id="@s.SellerId" style="display:inline" onsubmit="return confirm('Delete this seller?')">
+                                <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "Stock Overview";
+    var mfgStock = ViewBag.ManufacturerStock as List<StockLevelDto> ?? new List<StockLevelDto>();
+    var distributors = ViewBag.Distributors as List<DistributorDto> ?? new List<DistributorDto>();
+    var sellers = ViewBag.Sellers as List<SellerDto> ?? new List<SellerDto>();
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-boxes me-2"></i>Stock Overview</h2>
+    <p class="text-muted mb-0">Cross-supply-chain stock visibility</p>
+</div>
+
+<!-- Manufacturer Stock -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-gear me-2"></i>Manufacturer Stock</h5>
+        @if (Context.Session.GetString("UserRole") == "Manufacturer")
+        {
+            <a asp-action="UpdateManufacturerStock" class="btn btn-sm btn-light"><i class="bi bi-arrow-repeat me-1"></i>Update Stock</a>
+        }
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Code</th>
+                    <th>Model</th>
+                    <th>Quantity</th>
+                    <th>Level</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in mfgStock)
+                {
+                    <tr>
+                        <td><code>@s.ModelCode</code></td>
+                        <td>@s.ModelName</td>
+                        <td class="fw-bold">@s.Quantity</td>
+                        <td>
+                            <div class="progress" style="height: 20px; max-width: 200px;">
+                                @{
+                                    var pct = Math.Min(100, s.Quantity);
+                                }
+                                <div class="progress-bar @(s.Quantity > 100 ? "bg-success" : s.Quantity > 30 ? "bg-warning" : "bg-danger")"
+                                     style="width: @pct%;">
+                                    @s.Quantity
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Distributor Links -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-truck me-2"></i>Distributor Stock</h5>
+        @if (Context.Session.GetString("UserRole") == "Distributor")
+        {
+            <span class="text-white-50 small">Click a distributor to view stock, then update</span>
+        }
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            @foreach (var d in distributors)
+            {
+                <div class="col-md-4">
+                    <a asp-action="DistributorDetail" asp-route-id="@d.DistributorId"
+                       class="btn btn-outline-success w-100 text-start">
+                        <i class="bi bi-building me-2"></i>@d.Name
+                        <span class="badge bg-success float-end">@d.Region</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Seller Links -->
+<div class="card shadow-sm">
+    <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-shop me-2"></i>Seller Stock</h5>
+        @if (Context.Session.GetString("UserRole") == "Seller")
+        {
+            <span class="text-white-50 small">Click a seller to view stock, then update</span>
+        }
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            @foreach (var s in sellers)
+            {
+                <div class="col-md-4">
+                    <a asp-action="SellerDetail" asp-route-id="@s.SellerId"
+                       class="btn btn-outline-info w-100 text-start">
+                        <i class="bi bi-shop me-2"></i>@s.Name
+                        <span class="badge @(s.StoreType == "Online" ? "bg-info" : "bg-secondary") float-end">@s.StoreType</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

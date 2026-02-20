@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cozy Comfort</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="/css/site.css" rel="stylesheet" />
+</head>
+<body>
+    @{
+        var userRole = Context.Session.GetString("UserRole") ?? "";
+        var isLoggedIn = !string.IsNullOrEmpty(userRole);
+        var navBg = userRole switch {
+            "Manufacturer" => "#2c5282",
+            "Distributor" => "#276749",
+            "Seller" => "#2b6cb0",
+            _ => "#1a365d"
+        };
+    }
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: @navBg;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-house-heart-fill me-2"></i>Cozy Comfort
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                @if (isLoggedIn)
+                {
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                            </a>
+                        </li>
+
+                        @if (userRole == "Manufacturer")
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-gear me-1"></i>Production
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Catalog" asp-action="Index"><i class="bi bi-grid me-2"></i>Blanket Models</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Catalog" asp-action="Materials"><i class="bi bi-layers me-2"></i>Raw Materials</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Catalog" asp-action="Capacity"><i class="bi bi-speedometer2 me-2"></i>Production Capacity</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-boxes me-1"></i>Stock
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="SupplyChain" asp-action="Stock"><i class="bi bi-clipboard-data me-2"></i>Stock Overview</a></li>
+                                    <li><a class="dropdown-item" asp-controller="SupplyChain" asp-action="UpdateManufacturerStock"><i class="bi bi-arrow-repeat me-2"></i>Update Stock</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Orders" asp-action="ManufacturerOrders">
+                                    <i class="bi bi-inbox me-1"></i>Orders
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Audit" asp-action="Index">
+                                    <i class="bi bi-journal-text me-1"></i>Audit Log
+                                </a>
+                            </li>
+                        }
+                        else if (userRole == "Distributor")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Catalog" asp-action="Index">
+                                    <i class="bi bi-box-seam me-1"></i>Catalog
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-building me-1"></i>Distribution
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="SupplyChain" asp-action="Distributors"><i class="bi bi-building me-2"></i>Distributors</a></li>
+                                    <li><a class="dropdown-item" asp-controller="SupplyChain" asp-action="Stock"><i class="bi bi-boxes me-2"></i>Stock Management</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-receipt me-1"></i>Orders
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Orders" asp-action="DistributorOrders"><i class="bi bi-receipt me-2"></i>View Orders</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Orders" asp-action="PlaceDistributorOrder"><i class="bi bi-cart-plus me-2"></i>Order from Manufacturer</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else if (userRole == "Seller")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Catalog" asp-action="Index">
+                                    <i class="bi bi-box-seam me-1"></i>Catalog
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-shop me-1"></i>Selling
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="SupplyChain" asp-action="Sellers"><i class="bi bi-shop me-2"></i>Sellers</a></li>
+                                    <li><a class="dropdown-item" asp-controller="SupplyChain" asp-action="Stock"><i class="bi bi-boxes me-2"></i>Stock Overview</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-cart me-1"></i>Orders
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Orders" asp-action="PlaceOrder"><i class="bi bi-cart-plus me-2"></i>Place Order</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Orders" asp-action="CheckAvailability"><i class="bi bi-search me-2"></i>Check Availability</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" asp-controller="Orders" asp-action="Index"><i class="bi bi-receipt me-2"></i>Customer Orders</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <span class="nav-link text-light opacity-75">
+                                <i class="bi bi-person-circle me-1"></i>@userRole
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Logout">
+                                <i class="bi bi-box-arrow-right me-1"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>@TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-auto">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h6 class="mb-1"><i class="bi bi-house-heart me-1"></i>Cozy Comfort</h6>
+                    <small class="text-secondary">Blanket Manufacturing Supply Chain System</small>
+                </div>
+                <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                    <small class="text-secondary">
+                        &copy; 2026 Cozy Comfort
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

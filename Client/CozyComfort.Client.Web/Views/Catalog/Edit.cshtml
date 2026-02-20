@@ -1,0 +1,79 @@
+@model BlanketModelDto
+@{
+    ViewData["Title"] = "Edit Blanket";
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-pencil me-2"></i>Edit Blanket: @Model.Name</h2>
+    <p class="text-muted">Update blanket model details</p>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form method="post" asp-action="Edit" asp-controller="Catalog" asp-route-id="@Model.ModelId">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Model Code</label>
+                            <input type="text" class="form-control" value="@Model.ModelCode" disabled />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Name</label>
+                            <input type="text" name="Name" class="form-control" value="@Model.Name" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Description</label>
+                            <textarea name="Description" class="form-control" rows="3">@Model.Description</textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Size</label>
+                            <select name="Size" class="form-select">
+                                @foreach (var size in new[] { "Twin", "Full", "Queen", "King", "California King", "Throw" })
+                                {
+                                    <option value="@size" selected="@(Model.Size == size)">@size</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Color</label>
+                            <input type="text" name="Color" class="form-control" value="@Model.Color" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Weight (kg)</label>
+                            <input type="number" name="Weight" class="form-control" step="0.1" value="@Model.Weight" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Manufacturing Cost ($)</label>
+                            <input type="number" name="ManufacturingCost" class="form-control" step="0.01" value="@Model.ManufacturingCost" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Wholesale Price ($)</label>
+                            <input type="number" name="WholesalePrice" class="form-control" step="0.01" value="@Model.WholesalePrice" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Retail Price ($)</label>
+                            <input type="number" name="RetailPrice" class="form-control" step="0.01" value="@Model.RetailPrice" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Lead Days</label>
+                            <input type="number" name="ProductionLeadDays" class="form-control" value="@Model.ProductionLeadDays" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Status</label>
+                            <select name="IsActive" class="form-select">
+                                <option value="true" selected="@Model.IsActive">Active</option>
+                                <option value="false" selected="@(!Model.IsActive)">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save Changes</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,191 @@
+@{
+    ViewData["Title"] = "Place Order";
+    var sellers = ViewBag.Sellers as List<SellerDto> ?? new List<SellerDto>();
+    var blankets = ViewBag.Blankets as List<BlanketModelDto> ?? new List<BlanketModelDto>();
+    var sellerStockJson = ViewBag.SellerStock as string ?? "{}";
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-cart-plus me-2"></i>Place Customer Order</h2>
+    <p class="text-muted mb-0">Order blankets through our supply chain network</p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="PlaceOrder" method="post" id="placeOrderForm">
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <h5><i class="bi bi-shop me-2"></i>Select Seller</h5>
+                    <select name="sellerId" id="sellerDropdown" class="form-select" required>
+                        <option value="">-- Select a Seller --</option>
+                        @foreach (var s in sellers)
+                        {
+                            <option value="@s.SellerId">@s.Name (@s.StoreType) - @s.DistributorName</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <h5><i class="bi bi-person me-2"></i>Customer Details</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <input name="customerName" class="form-control" placeholder="John Doe" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input name="customerEmail" type="email" class="form-control" placeholder="john@example.com" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    <input name="customerPhone" class="form-control" placeholder="+94-77-1234567" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Shipping Address</label>
+                    <input name="shippingAddress" class="form-control" placeholder="123 Main Street, Colombo" required />
+                </div>
+            </div>
+
+            <h5><i class="bi bi-box-seam me-2"></i>Order Items</h5>
+            <div id="selectSellerAlert" class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>Please select a seller to see available stock.
+            </div>
+            <div class="table-responsive mb-4">
+                <table class="table" id="orderItemsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Select</th>
+                            <th>Blanket Model</th>
+                            <th>Size</th>
+                            <th>Color</th>
+                            <th>Price</th>
+                            <th>In Stock</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var b in blankets)
+                        {
+                            <tr data-model-id="@b.ModelId">
+                                <td>
+                                    <input type="hidden" name="modelIds" value="@b.ModelId" />
+                                </td>
+                                <td>
+                                    <strong>@b.Name</strong>
+                                    <br /><small class="text-muted">@b.ModelCode</small>
+                                </td>
+                                <td>@b.Size</td>
+                                <td>@b.Color</td>
+                                <td class="fw-bold">$@b.RetailPrice.ToString("F2")</td>
+                                <td class="stock-cell">
+                                    <span class="badge bg-secondary">Select seller</span>
+                                </td>
+                                <td style="width: 120px;">
+                                    <input type="number" name="quantities" class="form-control form-control-sm qty-input"
+                                           min="0" max="0" value="0" style="width: 80px;" disabled />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Orders
+                </a>
+                <button type="submit" class="btn btn-primary btn-lg" id="placeOrderBtn" disabled>
+                    <i class="bi bi-cart-check me-2"></i>Place Order
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const sellerStock = @Html.Raw(sellerStockJson);
+    const sellerDropdown = document.getElementById('sellerDropdown');
+    const table = document.getElementById('orderItemsTable');
+    const alert = document.getElementById('selectSellerAlert');
+    const submitBtn = document.getElementById('placeOrderBtn');
+    const form = document.getElementById('placeOrderForm');
+
+    sellerDropdown.addEventListener('change', function () {
+        const sellerId = this.value;
+        const stock = sellerId ? (sellerStock[sellerId] || {}) : {};
+        const rows = table.querySelectorAll('tbody tr');
+
+        rows.forEach(row => {
+            const modelId = row.dataset.modelId;
+            const stockCell = row.querySelector('.stock-cell');
+            const qtyInput = row.querySelector('.qty-input');
+            const available = stock[modelId] || 0;
+
+            if (!sellerId) {
+                stockCell.innerHTML = '<span class="badge bg-secondary">Select seller</span>';
+                qtyInput.max = 0;
+                qtyInput.value = 0;
+                qtyInput.disabled = true;
+                row.classList.remove('table-danger', 'table-warning');
+            } else if (available === 0) {
+                stockCell.innerHTML = '<span class="badge bg-danger">Out of stock</span>';
+                qtyInput.max = 0;
+                qtyInput.value = 0;
+                qtyInput.disabled = true;
+                row.classList.add('table-warning');
+                row.classList.remove('table-danger');
+            } else {
+                stockCell.innerHTML = '<span class="badge bg-success">' + available + ' available</span>';
+                qtyInput.max = available;
+                qtyInput.value = 0;
+                qtyInput.disabled = false;
+                row.classList.remove('table-danger', 'table-warning');
+            }
+        });
+
+        alert.style.display = sellerId ? 'none' : 'block';
+        submitBtn.disabled = !sellerId;
+    });
+
+    // Client-side validation on quantity change
+    table.addEventListener('input', function (e) {
+        if (e.target.classList.contains('qty-input')) {
+            const input = e.target;
+            const max = parseInt(input.max) || 0;
+            const val = parseInt(input.value) || 0;
+            const row = input.closest('tr');
+
+            if (val > max) {
+                input.value = max;
+                row.classList.add('table-danger');
+                setTimeout(() => row.classList.remove('table-danger'), 1500);
+            }
+        }
+    });
+
+    // Final validation on form submit
+    form.addEventListener('submit', function (e) {
+        const inputs = table.querySelectorAll('.qty-input');
+        let hasItem = false;
+        let hasError = false;
+
+        inputs.forEach(input => {
+            const val = parseInt(input.value) || 0;
+            const max = parseInt(input.max) || 0;
+            if (val > 0) hasItem = true;
+            if (val > max) hasError = true;
+        });
+
+        if (!hasItem) {
+            e.preventDefault();
+            window.alert('Please select at least one item with quantity greater than 0.');
+            return;
+        }
+        if (hasError) {
+            e.preventDefault();
+            window.alert('One or more quantities exceed available stock. Please correct and try again.');
+        }
+    });
+</script>
+}

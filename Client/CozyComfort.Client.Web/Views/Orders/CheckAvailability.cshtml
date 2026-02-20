@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Check Availability";
+    var sellers = ViewBag.Sellers as List<SellerDto> ?? new List<SellerDto>();
+    var blankets = ViewBag.Blankets as List<BlanketModelDto> ?? new List<BlanketModelDto>();
+    var result = ViewBag.AvailabilityResult as StockAvailabilityDto;
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-search me-2"></i>Check Supply Chain Availability</h2>
+    <p class="text-muted mb-0">Check product availability across the entire supply chain</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="CheckAvailability" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Seller</label>
+                        <select name="sellerId" class="form-select" required>
+                            <option value="">-- Select Seller --</option>
+                            @foreach (var s in sellers)
+                            {
+                                <option value="@s.SellerId">@s.Name (@s.StoreType)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Blanket Model</label>
+                        <select name="modelId" class="form-select" required>
+                            <option value="">-- Select Model --</option>
+                            @foreach (var b in blankets)
+                            {
+                                <option value="@b.ModelId">@b.Name (@b.ModelCode) - $@b.RetailPrice.ToString("F2")</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Quantity</label>
+                        <input name="quantity" type="number" class="form-control" min="1" value="1" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search me-2"></i>Check Availability
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @if (result != null)
+    {
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-header @(result.IsAvailable ? "bg-success" : "bg-danger") text-white">
+                    <h5 class="mb-0">
+                        <i class="bi @(result.IsAvailable ? "bi-check-circle" : "bi-x-circle") me-2"></i>
+                        @(result.IsAvailable ? "Available" : "Insufficient Stock")
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h5>@result.ModelName</h5>
+                    <p class="text-muted">Requested: @result.RequestedQuantity units</p>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-4">
+                            <div class="p-3 bg-info bg-opacity-10 rounded text-center">
+                                <small class="text-muted d-block">Seller</small>
+                                <strong class="fs-4">@result.SellerStock</strong>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 bg-success bg-opacity-10 rounded text-center">
+                                <small class="text-muted d-block">Distributor</small>
+                                <strong class="fs-4">@result.DistributorStock</strong>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 bg-primary bg-opacity-10 rounded text-center">
+                                <small class="text-muted d-block">Manufacturer</small>
+                                <strong class="fs-4">@result.ManufacturerStock</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <dl class="row mb-0">
+                        <dt class="col-6">Total Available</dt>
+                        <dd class="col-6 fw-bold fs-5">@result.TotalAvailable</dd>
+                        <dt class="col-6">Source</dt>
+                        <dd class="col-6">@result.AvailabilitySource</dd>
+                        <dt class="col-6">Est. Lead Time</dt>
+                        <dd class="col-6">@result.EstimatedLeadDays day(s)</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    }
+</div>

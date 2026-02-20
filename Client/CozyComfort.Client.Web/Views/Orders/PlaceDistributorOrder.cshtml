@@ -1,0 +1,99 @@
+@{
+    ViewData["Title"] = "Order from Manufacturer";
+    var distributors = ViewBag.Distributors as List<DistributorDto> ?? new List<DistributorDto>();
+    var blankets = ViewBag.Blankets as List<BlanketModelDto> ?? new List<BlanketModelDto>();
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-cart-plus me-2"></i>Order from Manufacturer</h2>
+    <p class="text-muted">Place a stock replenishment order to the manufacturer</p>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form method="post" asp-action="PlaceDistributorOrder">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Distributor</label>
+                        <select name="distributorId" class="form-select" required>
+                            <option value="">-- Select Distributor --</option>
+                            @foreach (var d in distributors)
+                            {
+                                <option value="@d.DistributorId">@d.Name (@d.Region)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <h5 class="mt-4 mb-3"><i class="bi bi-list-check me-2"></i>Order Items</h5>
+
+                    <div id="orderItems">
+                        <div class="row g-2 mb-2 align-items-end">
+                            <div class="col-md-7">
+                                <label class="form-label">Blanket Model</label>
+                                <select name="modelIds" class="form-select" required>
+                                    <option value="">-- Select --</option>
+                                    @foreach (var b in blankets)
+                                    {
+                                        <option value="@b.ModelId">@b.Name (@b.ModelCode) - $@b.WholesalePrice.ToString("F2")</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Quantity</label>
+                                <input type="number" name="quantities" class="form-control" min="1" value="10" required />
+                            </div>
+                            <div class="col-md-2">
+                                <button type="button" class="btn btn-outline-success w-100" onclick="addItem()"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 mt-3">
+                        <label class="form-label fw-bold">Notes (optional)</label>
+                        <textarea name="notes" class="form-control" rows="2" placeholder="Any special instructions..."></textarea>
+                    </div>
+
+                    <hr />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success"><i class="bi bi-send me-1"></i>Place Order</button>
+                        <a asp-action="DistributorOrders" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm border-success">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0"><i class="bi bi-info-circle me-2"></i>How it works</h6>
+            </div>
+            <div class="card-body">
+                <ol class="small mb-0">
+                    <li class="mb-2">Select the distributor placing the order</li>
+                    <li class="mb-2">Choose blanket models and quantities</li>
+                    <li class="mb-2">The order goes directly to the manufacturer</li>
+                    <li>Track the order status in the Orders page</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function addItem() {
+    const container = document.getElementById('orderItems');
+    const row = container.children[0].cloneNode(true);
+    row.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+    row.querySelectorAll('input[type="number"]').forEach(i => i.value = 10);
+    const label = row.querySelector('.col-md-7 label');
+    if (label) label.style.display = 'none';
+    const label2 = row.querySelector('.col-md-3 label');
+    if (label2) label2.style.display = 'none';
+    const btn = row.querySelector('.col-md-2 button');
+    btn.className = 'btn btn-outline-danger w-100';
+    btn.innerHTML = '<i class="bi bi-trash"></i>';
+    btn.onclick = function() { row.remove(); };
+    container.appendChild(row);
+}
+</script>

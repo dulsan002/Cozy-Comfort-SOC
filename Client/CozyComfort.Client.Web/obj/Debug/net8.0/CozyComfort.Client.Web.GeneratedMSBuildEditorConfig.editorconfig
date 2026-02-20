@@ -1,0 +1,171 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = CozyComfort.Client.Web
+build_property.RootNamespace = CozyComfort.Client.Web
+build_property.ProjectDir = /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web
+build_property._RazorSourceGeneratorDebug = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9Mb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Audit/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXVkaXQvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Catalog/Capacity.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0YWxvZy9DYXBhY2l0eS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Catalog/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0YWxvZy9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Catalog/CreateMaterial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0YWxvZy9DcmVhdGVNYXRlcmlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Catalog/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0YWxvZy9EZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Catalog/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0YWxvZy9FZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Catalog/EditMaterial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0YWxvZy9FZGl0TWF0ZXJpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Catalog/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0YWxvZy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Catalog/MaterialDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0YWxvZy9NYXRlcmlhbERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Catalog/Materials.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0YWxvZy9NYXRlcmlhbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Home/DistributorDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9EaXN0cmlidXRvckRhc2hib2FyZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Home/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9FcnJvci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Home/ManufacturerDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9NYW51ZmFjdHVyZXJEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Home/SellerDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9TZWxsZXJEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Orders/CheckAvailability.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvT3JkZXJzL0NoZWNrQXZhaWxhYmlsaXR5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Orders/DistributorOrders.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvT3JkZXJzL0Rpc3RyaWJ1dG9yT3JkZXJzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Orders/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvT3JkZXJzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Orders/ManufacturerOrders.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvT3JkZXJzL01hbnVmYWN0dXJlck9yZGVycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Orders/OrderResult.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvT3JkZXJzL09yZGVyUmVzdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Orders/PlaceDistributorOrder.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvT3JkZXJzL1BsYWNlRGlzdHJpYnV0b3JPcmRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Orders/PlaceOrder.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvT3JkZXJzL1BsYWNlT3JkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/CreateDistributor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vQ3JlYXRlRGlzdHJpYnV0b3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/CreateSeller.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vQ3JlYXRlU2VsbGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/DistributorDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vRGlzdHJpYnV0b3JEZXRhaWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/Distributors.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vRGlzdHJpYnV0b3JzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/EditDistributor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vRWRpdERpc3RyaWJ1dG9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/EditSeller.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vRWRpdFNlbGxlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/SellerDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vU2VsbGVyRGV0YWlsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/Sellers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vU2VsbGVycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/Stock.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vU3RvY2suY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/UpdateDistributorStock.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vVXBkYXRlRGlzdHJpYnV0b3JTdG9jay5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/UpdateManufacturerStock.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vVXBkYXRlTWFudWZhY3R1cmVyU3RvY2suY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/SupplyChain/UpdateSellerStock.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VwcGx5Q2hhaW4vVXBkYXRlU2VsbGVyU3RvY2suY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

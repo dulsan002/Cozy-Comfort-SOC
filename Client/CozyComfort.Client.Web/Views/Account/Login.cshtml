@@ -1,0 +1,188 @@
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_Layout";
+}
+
+<style>
+    .login-hero {
+        background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%);
+        border-radius: 1rem;
+        position: relative;
+        overflow: hidden;
+    }
+    .login-hero::after {
+        content: '';
+        position: absolute;
+        top: -60%; right: -20%;
+        width: 500px; height: 500px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.03);
+    }
+    .role-card {
+        border: 2px solid #e2e8f0;
+        border-radius: 1rem;
+        transition: all .25s ease;
+        cursor: pointer;
+        background: #fff;
+    }
+    .role-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 24px rgba(0,0,0,.12);
+    }
+    .role-card.manufacturer:hover { border-color: #2c5282; }
+    .role-card.distributor:hover { border-color: #276749; }
+    .role-card.seller:hover { border-color: #2b6cb0; }
+    .role-icon {
+        width: 80px; height: 80px;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 1rem;
+    }
+    .role-card .btn { width: 100%; }
+    .role-feature {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+    }
+    .role-feature li {
+        padding: .35rem 0;
+        font-size: .9rem;
+        color: #4a5568;
+    }
+    .role-feature li i {
+        margin-right: .5rem;
+        font-size: .8rem;
+    }
+</style>
+
+<div class="login-hero p-4 p-md-5 mb-4 text-white shadow text-center">
+    <div class="position-relative" style="z-index:1;">
+        <i class="bi bi-house-heart-fill display-4 mb-3"></i>
+        <h1 class="fw-bold mb-2">Cozy Comfort</h1>
+        <p class="lead mb-0 opacity-75">Blanket Manufacturing Supply Chain Management</p>
+        <p class="mt-2 opacity-50 small">
+            SOC-Based Solution &mdash; Each role consumes the same API services with a role-specific view.
+            <br />Select your supply chain role to access the system.
+        </p>
+    </div>
+</div>
+
+<div class="row g-4 justify-content-center mb-5">
+    <!-- Manufacturer Role -->
+    <div class="col-md-4">
+        <form method="post" asp-action="Login" asp-controller="Account">
+            <input type="hidden" name="role" value="Manufacturer" />
+            <div class="role-card manufacturer p-4 text-center h-100">
+                <div class="role-icon bg-primary bg-opacity-10 text-primary">
+                    <i class="bi bi-gear-fill"></i>
+                </div>
+                <h4 class="fw-bold mb-1">Manufacturer</h4>
+                <p class="text-muted small mb-2">Production &amp; Inventory Management</p>
+                <ul class="role-feature text-start">
+                    <li><i class="bi bi-check-circle-fill text-primary"></i>Manage blanket models</li>
+                    <li><i class="bi bi-check-circle-fill text-primary"></i>Track raw materials</li>
+                    <li><i class="bi bi-check-circle-fill text-primary"></i>Monitor production capacity</li>
+                    <li><i class="bi bi-check-circle-fill text-primary"></i>Manage stock levels</li>
+                    <li><i class="bi bi-check-circle-fill text-primary"></i>View distributor orders</li>
+                </ul>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login as Manufacturer
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Distributor Role -->
+    <div class="col-md-4">
+        <form method="post" asp-action="Login" asp-controller="Account">
+            <input type="hidden" name="role" value="Distributor" />
+            <div class="role-card distributor p-4 text-center h-100">
+                <div class="role-icon bg-success bg-opacity-10 text-success">
+                    <i class="bi bi-truck"></i>
+                </div>
+                <h4 class="fw-bold mb-1">Distributor</h4>
+                <p class="text-muted small mb-2">Distribution &amp; Logistics</p>
+                <ul class="role-feature text-start">
+                    <li><i class="bi bi-check-circle-fill text-success"></i>Browse manufacturer catalog</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i>Manage distributor stock</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i>Process seller orders</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i>Order from manufacturer</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i>Track order fulfillment</li>
+                </ul>
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login as Distributor
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Seller Role -->
+    <div class="col-md-4">
+        <form method="post" asp-action="Login" asp-controller="Account">
+            <input type="hidden" name="role" value="Seller" />
+            <div class="role-card seller p-4 text-center h-100">
+                <div class="role-icon bg-info bg-opacity-10 text-info">
+                    <i class="bi bi-shop"></i>
+                </div>
+                <h4 class="fw-bold mb-1">Seller</h4>
+                <p class="text-muted small mb-2">Retail &amp; Customer Orders</p>
+                <ul class="role-feature text-start">
+                    <li><i class="bi bi-check-circle-fill text-info"></i>Browse available blankets</li>
+                    <li><i class="bi bi-check-circle-fill text-info"></i>Manage seller stock</li>
+                    <li><i class="bi bi-check-circle-fill text-info"></i>Place customer orders</li>
+                    <li><i class="bi bi-check-circle-fill text-info"></i>Check supply chain availability</li>
+                    <li><i class="bi bi-check-circle-fill text-info"></i>Track order status</li>
+                </ul>
+                <button type="submit" class="btn btn-info btn-lg text-white">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login as Seller
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Supply Chain Flow -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light">
+        <h6 class="mb-0"><i class="bi bi-diagram-3 me-2"></i>Supply Chain Flow</h6>
+    </div>
+    <div class="card-body py-4">
+        <p class="text-muted text-center small mb-3">
+            When a customer places an order, the system checks stock at each level and escalates through the chain automatically.
+        </p>
+        <div class="row text-center align-items-center g-2">
+            <div class="col">
+                <div class="flow-step p-3 rounded border">
+                    <i class="bi bi-person display-6 text-secondary"></i>
+                    <h6 class="mt-2 mb-0">Customer</h6>
+                    <small class="text-muted">Places order</small>
+                </div>
+            </div>
+            <div class="col-auto"><i class="bi bi-arrow-right fs-4 text-muted"></i></div>
+            <div class="col">
+                <div class="flow-step bg-info bg-opacity-10 p-3 rounded border border-info">
+                    <i class="bi bi-shop display-6 text-info"></i>
+                    <h6 class="mt-2 mb-0">Seller</h6>
+                    <small class="text-muted">Checks own stock</small>
+                </div>
+            </div>
+            <div class="col-auto"><i class="bi bi-arrow-right fs-4 text-muted"></i></div>
+            <div class="col">
+                <div class="flow-step bg-success bg-opacity-10 p-3 rounded border border-success">
+                    <i class="bi bi-truck display-6 text-success"></i>
+                    <h6 class="mt-2 mb-0">Distributor</h6>
+                    <small class="text-muted">Checks distributor stock</small>
+                </div>
+            </div>
+            <div class="col-auto"><i class="bi bi-arrow-right fs-4 text-muted"></i></div>
+            <div class="col">
+                <div class="flow-step bg-primary bg-opacity-10 p-3 rounded border border-primary">
+                    <i class="bi bi-gear-fill display-6 text-primary"></i>
+                    <h6 class="mt-2 mb-0">Manufacturer</h6>
+                    <small class="text-muted">Produces &amp; fulfills</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,201 @@
+@{
+    ViewData["Title"] = "Manufacturer Dashboard";
+
+    var blankets = ViewBag.Blankets as List<BlanketModelDto> ?? new List<BlanketModelDto>();
+    var orders = ViewBag.ManufacturerOrders as List<ManufacturerOrderDto> ?? new List<ManufacturerOrderDto>();
+    var stocks = ViewBag.ManufacturerStocks as List<StockLevelDto> ?? new List<StockLevelDto>();
+    var materials = ViewBag.Materials as List<MaterialDto> ?? new List<MaterialDto>();
+    var capacities = ViewBag.Capacities as List<ProductionCapacityDto> ?? new List<ProductionCapacityDto>();
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle me-2"></i>@ViewBag.Error
+    </div>
+}
+
+<!-- Role Header -->
+<div class="hero-section p-4 mb-4 text-white shadow">
+    <div class="row align-items-center position-relative" style="z-index:1;">
+        <div class="col-md-8">
+            <div class="d-flex align-items-center mb-2">
+                <span class="badge bg-light text-primary fs-6 me-3">
+                    <i class="bi bi-gear-fill me-1"></i>Manufacturer
+                </span>
+            </div>
+            <h2 class="fw-bold mb-1">Manufacturer Dashboard</h2>
+            <p class="mb-0 opacity-75">Manage production, materials, stock and incoming orders</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <a asp-controller="Catalog" asp-action="Index" class="btn btn-light">
+                <i class="bi bi-grid me-1"></i>Blanket Models
+            </a>
+            <a asp-controller="SupplyChain" asp-action="Stock" class="btn btn-outline-light mt-2 mt-md-0 ms-md-2">
+                <i class="bi bi-boxes me-1"></i>Stock Overview
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Row -->
+<div class="row mb-4 g-3">
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body d-flex align-items-center">
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary me-3">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0">@blankets.Count</h3>
+                    <small class="text-muted">Blanket Models</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body d-flex align-items-center">
+                <div class="stat-icon bg-warning bg-opacity-10 text-warning me-3">
+                    <i class="bi bi-layers"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0">@materials.Count</h3>
+                    <small class="text-muted">Raw Materials</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body d-flex align-items-center">
+                <div class="stat-icon bg-success bg-opacity-10 text-success me-3">
+                    <i class="bi bi-speedometer2"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0">@capacities.Count</h3>
+                    <small class="text-muted">Production Lines</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body d-flex align-items-center">
+                <div class="stat-icon bg-info bg-opacity-10 text-info me-3">
+                    <i class="bi bi-receipt"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0">@orders.Count</h3>
+                    <small class="text-muted">Incoming Orders</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4 g-3">
+    <div class="col-md-3">
+        <a asp-controller="Catalog" asp-action="Index" class="text-decoration-none">
+            <div class="card service-card h-100" style="border-left-color: var(--cc-primary);">
+                <div class="card-body">
+                    <h5><i class="bi bi-grid text-primary me-2"></i>Blanket Catalog</h5>
+                    <p class="text-muted small mb-0">View and manage all blanket models, sizes, and pricing.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Catalog" asp-action="Materials" class="text-decoration-none">
+            <div class="card service-card h-100" style="border-left-color: var(--cc-accent);">
+                <div class="card-body">
+                    <h5><i class="bi bi-layers text-danger me-2"></i>Raw Materials</h5>
+                    <p class="text-muted small mb-0">Track raw material inventory for blanket production.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Catalog" asp-action="Capacity" class="text-decoration-none">
+            <div class="card service-card h-100" style="border-left-color: var(--cc-success);">
+                <div class="card-body">
+                    <h5><i class="bi bi-speedometer2 text-success me-2"></i>Production Capacity</h5>
+                    <p class="text-muted small mb-0">Monitor daily production capacity and lead times.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="SupplyChain" asp-action="UpdateManufacturerStock" class="text-decoration-none">
+            <div class="card service-card h-100" style="border-left-color: #2c5282;">
+                <div class="card-body">
+                    <h5><i class="bi bi-arrow-repeat text-primary me-2"></i>Update Stock</h5>
+                    <p class="text-muted small mb-0">Update manufacturing stock levels for blanket models.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Stock Levels -->
+@if (stocks.Any())
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="bi bi-boxes me-2"></i>Current Stock Levels</h5>
+            <a asp-controller="SupplyChain" asp-action="Stock" class="btn btn-sm btn-outline-primary">Full Overview</a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr><th>Blanket Model</th><th>Quantity</th><th>Level</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var s in stocks.Take(5))
+                        {
+                            <tr>
+                                <td>@s.ModelName</td>
+                                <td><span class="badge @(s.Quantity > 50 ? "bg-success" : s.Quantity > 10 ? "bg-warning" : "bg-danger")">@s.Quantity units</span></td>
+                                <td>@s.Level</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Incoming Orders from Distributors -->
+@if (orders.Any())
+{
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="bi bi-inbox me-2"></i>Orders from Distributors</h5>
+            <a asp-controller="Orders" asp-action="ManufacturerOrders" class="btn btn-sm btn-outline-primary">View All</a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr><th>Order #</th><th>Distributor</th><th>Total</th><th>Status</th><th>Date</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in orders.Take(5))
+                        {
+                            <tr>
+                                <td><code>@o.OrderNumber</code></td>
+                                <td>@o.DistributorName</td>
+                                <td class="fw-bold">$@o.TotalAmount.ToString("F2")</td>
+                                <td><span class="badge @(o.Status == "Confirmed" ? "bg-success" : o.Status == "Pending" ? "bg-warning" : "bg-secondary")">@o.Status</span></td>
+                                <td>@o.OrderDate.ToString("yyyy-MM-dd")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

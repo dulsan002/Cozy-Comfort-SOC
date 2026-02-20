@@ -1,0 +1,72 @@
+@model List<BlanketModelDto>
+@{
+    ViewData["Title"] = "Blanket Catalog";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-box-seam me-2"></i>Blanket Catalog</h2>
+    <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-primary fs-6">@Model.Count Products</span>
+        @if (Context.Session.GetString("UserRole") == "Manufacturer")
+        {
+            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Blanket</a>
+        }
+    </div>
+</div>
+
+<div class="row g-4">
+    @foreach (var blanket in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title mb-0">@blanket.Name</h5>
+                        <span class="badge bg-primary">@blanket.ModelCode</span>
+                    </div>
+                    <p class="text-muted small mb-3">@blanket.Description</p>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <small class="text-muted d-block">Size</small>
+                            <strong>@blanket.Size</strong>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted d-block">Color</small>
+                            <strong>@blanket.Color</strong>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted d-block">Weight</small>
+                            <strong>@blanket.Weight kg</strong>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted d-block">Stock</small>
+                            <strong class="@(blanket.ManufacturerStockQuantity > 50 ? "text-success" : blanket.ManufacturerStockQuantity > 10 ? "text-warning" : "text-danger")">
+                                @blanket.ManufacturerStockQuantity units
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-muted small">Retail</span>
+                        <span class="fs-5 fw-bold text-primary ms-1">$@blanket.RetailPrice.ToString("F2")</span>
+                    </div>
+                    <div class="d-flex gap-1">
+                        <a asp-action="Details" asp-route-id="@blanket.ModelId" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-eye me-1"></i>Details
+                        </a>
+                        @if (Context.Session.GetString("UserRole") == "Manufacturer")
+                        {
+                            <a asp-action="Edit" asp-route-id="@blanket.ModelId" class="btn btn-outline-warning btn-sm">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form method="post" asp-action="Delete" asp-route-id="@blanket.ModelId" style="display:inline" onsubmit="return confirm('Delete this blanket?')">
+                                <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

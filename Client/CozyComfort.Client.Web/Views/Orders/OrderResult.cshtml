@@ -1,0 +1,112 @@
+@model OrderFulfillmentResultDto
+@{
+    ViewData["Title"] = "Order Result";
+}
+
+<div class="text-center mb-4">
+    <i class="bi bi-check-circle-fill text-success display-1"></i>
+    <h2 class="mt-3">Order Placed Successfully!</h2>
+    <p class="text-muted">Your order has been processed through the supply chain</p>
+</div>
+
+<div class="row g-4">
+    <!-- Customer Order Details -->
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-receipt me-2"></i>Customer Order</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5">Order Number</dt>
+                    <dd class="col-7"><code>@Model.CustomerOrder.OrderNumber</code></dd>
+                    <dt class="col-5">Customer</dt>
+                    <dd class="col-7">@Model.CustomerOrder.CustomerName</dd>
+                    <dt class="col-5">Total Amount</dt>
+                    <dd class="col-7 fw-bold text-success fs-5">$@Model.CustomerOrder.TotalAmount.ToString("F2")</dd>
+                    <dt class="col-5">Status</dt>
+                    <dd class="col-7">
+                        <span class="badge bg-success">@Model.CustomerOrder.Status</span>
+                    </dd>
+                    <dt class="col-5">Items</dt>
+                    <dd class="col-7">@Model.CustomerOrder.Items.Count item(s)</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fulfillment Summary -->
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-diagram-3 me-2"></i>Supply Chain Summary</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert @(Model.FulfillmentStatus == "FullyFulfilled" ? "alert-success" : "alert-warning") mb-3">
+                    <strong>@Model.FulfillmentStatus</strong>
+                    <br /><small>@Model.FulfillmentMessage</small>
+                </div>
+
+                @if (Model.StockChecks.Any())
+                {
+                    <h6>Stock Checks:</h6>
+                    <ul class="list-unstyled">
+                        @foreach (var sc in Model.StockChecks)
+                        {
+                            <li class="mb-1">
+                                <i class="bi @(sc.IsAvailable ? "bi-check-circle text-success" : "bi-exclamation-circle text-warning") me-2"></i>
+                                @sc.ModelName — <small class="text-muted">@sc.AvailabilitySource</small>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Escalated Orders -->
+@if (Model.DistributorOrder != null || Model.ManufacturerOrder != null)
+{
+    <div class="card shadow-sm border-0 mt-4">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0"><i class="bi bi-arrow-down-up me-2"></i>Escalated Supply Chain Orders</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                @if (Model.DistributorOrder != null)
+                {
+                    <div class="col-md-6">
+                        <div class="p-3 bg-success bg-opacity-10 rounded">
+                            <h6><i class="bi bi-truck text-success me-2"></i>Distributor Order</h6>
+                            <p class="mb-0"><code>@Model.DistributorOrder.OrderNumber</code></p>
+                            <small class="text-muted">$@Model.DistributorOrder.TotalAmount.ToString("F2") &bull; @Model.DistributorOrder.Status</small>
+                        </div>
+                    </div>
+                }
+                @if (Model.ManufacturerOrder != null)
+                {
+                    <div class="col-md-6">
+                        <div class="p-3 bg-primary bg-opacity-10 rounded">
+                            <h6><i class="bi bi-gear text-primary me-2"></i>Manufacturer Order</h6>
+                            <p class="mb-0"><code>@Model.ManufacturerOrder.OrderNumber</code></p>
+                            <small class="text-muted">
+                                $@Model.ManufacturerOrder.TotalAmount.ToString("F2") &bull;
+                                Expected: @Model.ManufacturerOrder.ExpectedDelivery?.ToString("yyyy-MM-dd")
+                            </small>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+<div class="text-center mt-4">
+    <a asp-action="Index" class="btn btn-outline-primary me-2">
+        <i class="bi bi-list me-1"></i>View All Orders
+    </a>
+    <a asp-action="PlaceOrder" class="btn btn-primary">
+        <i class="bi bi-cart-plus me-1"></i>Place Another Order
+    </a>
+</div>

@@ -1,0 +1,86 @@
+@{
+    ViewData["Title"] = "Update Seller Stock";
+    var seller = ViewBag.Seller as SellerDto;
+    var blankets = ViewBag.Blankets as List<BlanketModelDto> ?? new List<BlanketModelDto>();
+    var stock = ViewBag.Stock as List<StockLevelDto> ?? new List<StockLevelDto>();
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-box-seam me-2"></i>Update Seller Stock</h2>
+    @if (seller != null)
+    {
+        <p class="text-muted">Managing stock for <strong>@seller.Name</strong> (@seller.StoreType store)</p>
+    }
+</div>
+
+@if (seller?.StockLevels != null && seller.StockLevels.Any())
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0"><i class="bi bi-clipboard-data me-2"></i>Current Stock Levels</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Model</th>
+                        <th class="text-center">Quantity</th>
+                        <th class="text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in seller.StockLevels)
+                    {
+                        <tr>
+                            <td>@s.ModelName</td>
+                            <td class="text-center fw-bold">@s.Quantity</td>
+                            <td class="text-center">
+                                @if (s.Quantity <= 10)
+                                {
+                                    <span class="badge bg-danger">Low Stock</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">In Stock</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-arrow-repeat me-2"></i>Update Stock</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-action="UpdateSellerStock" asp-controller="SupplyChain" asp-route-id="@seller?.SellerId">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Blanket Model</label>
+                        <select name="ModelId" class="form-select" required>
+                            <option value="">-- Select Model --</option>
+                            @foreach (var b in blankets)
+                            {
+                                <option value="@b.ModelId">@b.Name (@b.ModelCode)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Quantity</label>
+                        <input type="number" name="Quantity" class="form-control" min="0" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Reorder Level</label>
+                        <input type="number" name="ReorderLevel" class="form-control" min="0" value="5" />
+                    </div>
+                    <button type="submit" class="btn btn-info text-white w-100"><i class="bi bi-check-lg me-1"></i>Update Stock</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
