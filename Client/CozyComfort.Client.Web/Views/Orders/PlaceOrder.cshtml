@@ -185,7 +185,12 @@
         if (hasError) {
             e.preventDefault();
             window.alert('One or more quantities exceed available stock. Please correct and try again.');
+            return;
         }
+
+        // Enable all disabled inputs before submit so modelIds[] and quantities[]
+        // arrays stay in sync (disabled inputs are not submitted by the browser)
+        inputs.forEach(input => input.disabled = false);
     });
 </script>
 }

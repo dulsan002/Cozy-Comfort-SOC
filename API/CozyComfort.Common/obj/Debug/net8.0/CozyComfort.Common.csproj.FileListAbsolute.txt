@@ -20,3 +20,4 @@
 /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/API/CozyComfort.Common/obj/Debug/net8.0/refint/CozyComfort.Common.dll
 /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/API/CozyComfort.Common/obj/Debug/net8.0/CozyComfort.Common.pdb
 /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/API/CozyComfort.Common/obj/Debug/net8.0/ref/CozyComfort.Common.dll
+/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/API/CozyComfort.Common/obj/Debug/net8.0/CozyComfort.Common.sourcelink.json

@@ -194,3 +194,4 @@
 /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/API/CozyComfort.API/obj/Debug/net8.0/CozyComfort.API.pdb
 /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/API/CozyComfort.API/obj/Debug/net8.0/CozyComfort.API.genruntimeconfig.cache
 /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/API/CozyComfort.API/obj/Debug/net8.0/ref/CozyComfort.API.dll
+/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/API/CozyComfort.API/obj/Debug/net8.0/CozyComfort.API.sourcelink.json

@@ -60,3 +60,4 @@
 /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/obj/Debug/net8.0/CozyComfort.Client.Web.pdb
 /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/obj/Debug/net8.0/CozyComfort.Client.Web.genruntimeconfig.cache
 /home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/obj/Debug/net8.0/ref/CozyComfort.Client.Web.dll
+/home/dulsan002/Documents/GitHub/Cozy-Comfort-SOC/Client/CozyComfort.Client.Web/obj/Debug/net8.0/CozyComfort.Client.Web.sourcelink.json
