@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CozyComfort.Common")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b12f22773d233d2dc01761cd54d35629a5643db5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b0cacaa3d4daf79b5133cb5e4b0d1638afe9f09e")]
 [assembly: System.Reflection.AssemblyProductAttribute("CozyComfort.Common")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CozyComfort.Common")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
